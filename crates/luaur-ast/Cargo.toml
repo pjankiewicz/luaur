@@ -14,7 +14,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 wasm-bindgen = { version = "0.2", optional = true }
-luaur-common = { path = "../luaur-common", version = "0.1.8" }
+luaur-common = { path = "../luaur-common", version = "0.2.0" }
 
 [features]
 default = ["std"]

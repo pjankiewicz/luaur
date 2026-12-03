@@ -93,7 +93,7 @@ LuaJIT-only `cdata` — several of which **mlua itself disables** for its own `l
 The same opt-in feature flags as mlua are mirrored, so existing mlua code feels at home:
 
 ```toml
-luaur = { version = "0.1", features = ["serde", "async", "macros"] }   # or "send"
+luaur = { version = "0.2", features = ["serde", "async", "macros"] }   # or "send"
 ```
 
 `serde` (Rust↔Lua `Serialize`/`Deserialize`), `async` (Rust futures ↔ Luau coroutines),
@@ -201,7 +201,7 @@ runs client-side with no server. `luaur-web` exposes `run`/`check` entry points 
 in-browser playground:
 
 ```toml
-luaur-web = { version = "0.1", features = ["wasm"] }
+luaur-web = { version = "0.2", features = ["wasm"] }
 ```
 
 ## Conformance scope

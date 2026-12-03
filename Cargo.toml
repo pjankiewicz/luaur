@@ -37,7 +37,7 @@ lto = "fat"
 codegen-units = 1
 
 [workspace.package]
-version = "0.1.8"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 authors = ["Pawel Jankiewicz <p.jankiewicz@gmail.com>"]
