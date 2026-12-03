@@ -7,7 +7,7 @@ fn compiler_basic_function_call() {
 
     let _emit_call_fb = ScopedFastFlag::new(&luaur_common::FFlag::LuauEmitCallFeedback, true);
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
     let source = alloc::string::String::from(

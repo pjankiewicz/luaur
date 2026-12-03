@@ -66,7 +66,7 @@ pub fn compile_function(
     optimization_level: i32,
     type_info_level: i32,
 ) -> alloc::string::String {
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
     let mut options = CompileOptions::default();

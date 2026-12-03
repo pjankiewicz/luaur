@@ -10,8 +10,8 @@ pub struct JsonEncoderFixture {
 
 impl JsonEncoderFixture {
     pub fn new() -> Self {
-        let mut allocator = Allocator::allocator();
-        let names = AstNameTable::new(&mut allocator);
+        let allocator = Allocator::allocator();
+        let names = AstNameTable::new();
         Self { allocator, names }
     }
 }

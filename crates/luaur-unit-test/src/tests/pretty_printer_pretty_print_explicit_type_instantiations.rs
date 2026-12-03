@@ -18,7 +18,7 @@ fn pretty_printer_pretty_print_explicit_type_instantiations() {
     assert_eq!(code, result.code);
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut parse_result = Parser::parse(
         code,
         code.len(),

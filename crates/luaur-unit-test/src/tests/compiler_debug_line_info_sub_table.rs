@@ -9,7 +9,7 @@ fn compiler_debug_line_info_sub_table() {
     let _luau_compile_duptable_constant_pack2 =
         ScopedFastFlag::new(&luaur_common::FFlag::LuauCompileDuptableConstantPack2, true);
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES);
 
     let source = String::from("\nlocal Value1, Value2, Value3 = ...\nlocal Table = {}\n\nTable.SubTable[\"Key\"] = {\n    Key1 = Value1,\n    Key2 = Value2,\n    Key3 = Value3,\n    Key4 = true,\n}\n");

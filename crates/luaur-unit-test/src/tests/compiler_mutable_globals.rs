@@ -23,7 +23,7 @@ workspace.print()
     let expected = "\nGETIMPORT R0 1 [print]\nCALL R0 0 0\nGETIMPORT R0 3 [Game.print]\nCALL R0 0 0\nGETIMPORT R0 5 [Workspace.print]\nCALL R0 0 0\nGETIMPORT R0 7 [_G]\nGETTABLEKS R0 R0 K0 ['print']\nCALL R0 0 0\nGETIMPORT R0 9 [game.print]\nCALL R0 0 0\nGETIMPORT R0 11 [plugin.print]\nCALL R0 0 0\nGETIMPORT R0 13 [script.print]\nCALL R0 0 0\nGETIMPORT R0 15 [shared.print]\nCALL R0 0 0\nGETIMPORT R0 17 [workspace.print]\nCALL R0 0 0\nRETURN R0 0\n";
     assert_eq!("\n".to_string() + &result, expected);
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
     let mut options = CompileOptions::default();
     let mutable_globals: [*const core::ffi::c_char; 8] = [

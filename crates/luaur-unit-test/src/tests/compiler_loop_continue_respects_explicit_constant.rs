@@ -6,7 +6,7 @@ fn compiler_loop_continue_respects_explicit_constant() {
     use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw_bytecode_builder_string_compile_options_parse_options;
     use luaur_compiler::records::compile_error::CompileError;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
 
     let source = String::from("\nrepeat\n    do continue end\n\n    local c = true\nuntil c\n");
     let options = luaur_compiler::records::compile_options::CompileOptions::default();

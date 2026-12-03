@@ -25,7 +25,7 @@ pub struct Reducer {
 impl Reducer {
     pub fn new() -> Self {
         let mut allocator = Allocator::allocator();
-        let name_table = AstNameTable::new(&mut allocator);
+        let name_table = AstNameTable::new();
         let mut parse_options = ParseOptions::default();
         parse_options.capture_comments = true;
         parse_options.store_cst_data = true;

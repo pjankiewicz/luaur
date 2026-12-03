@@ -30,7 +30,9 @@ const kReserved: [*const core::ffi::c_char; 21] = [
 ];
 
 impl AstNameTable {
-    pub fn new(allocator: &mut Allocator) -> Self {
+    /// Create an empty name table (pre-seeded with the reserved words) that
+    /// interns new names into its own arena.
+    pub fn new() -> Self {
         let mut table = Self {
             // C++ pre-sizes the set to 128 buckets; DenseHashSet::new grows on
             // demand from the empty sentinel (a non-observable difference).
@@ -41,7 +43,7 @@ impl AstNameTable {
                 length: 0,
                 r#type: Type::Eof,
             }),
-            allocator: allocator as *mut Allocator,
+            allocator: alloc::boxed::Box::new(Allocator::allocator()),
         };
 
         for i in (Type::Reserved_BEGIN.0)..(Type::Reserved_END.0) {
@@ -54,6 +56,12 @@ impl AstNameTable {
 }
 
 #[allow(non_snake_case)]
-pub fn ast_name_table_ast_name_table(allocator: &mut Allocator) -> AstNameTable {
-    AstNameTable::new(allocator)
+pub fn ast_name_table_ast_name_table() -> AstNameTable {
+    AstNameTable::new()
+}
+
+impl Default for AstNameTable {
+    fn default() -> Self {
+        Self::new()
+    }
 }

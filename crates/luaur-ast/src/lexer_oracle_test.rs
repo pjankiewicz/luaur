@@ -47,7 +47,7 @@ fn dump(fixture: &[u8]) -> String {
     let size = fixture.len();
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut lexer = Lexer::new(
         buf.as_ptr() as *const core::ffi::c_char,
         size,

@@ -11,7 +11,7 @@ fn pretty_printer_roundtrip_generic_types() {
         export type A<T> = {v:T, next:A<T>}
     "#;
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
 
     let mut parse_result = Parser::parse(
         code,

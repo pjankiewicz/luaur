@@ -6,8 +6,6 @@ use luaur_ast::records::parser::Parser;
 
 impl CfgFixture {
     pub fn parse(&mut self, code: &str) -> *mut AstStatBlock {
-        self.names.rebind_allocator(&mut self.allocator as *mut _);
-
         let result = Parser::parse(
             code,
             code.len(),

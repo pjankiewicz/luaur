@@ -20,7 +20,7 @@ pub fn analyze_file(
     nesting_limit: u32,
     opt_level: u32,
 ) -> Vec<FunctionBytecodeSummary> {
-    let mut bytecode_builder = BytecodeBuilder::new(None);
+    let mut bytecode_builder = BytecodeBuilder::new();
 
     let options = CompileOptions {
         optimization_level: opt_level as core::ffi::c_int,

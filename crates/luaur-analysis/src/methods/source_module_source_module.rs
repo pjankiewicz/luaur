@@ -6,9 +6,7 @@ use luaur_ast::records::ast_name_table::AstNameTable;
 impl SourceModule {
     pub fn source_module() -> Self {
         let mut allocator = Arc::new(Allocator::allocator());
-        let names = AstNameTable::new(
-            Arc::get_mut(&mut allocator).expect("fresh SourceModule allocator must be unique"),
-        );
+        let names = AstNameTable::new();
         Self {
             name: String::new(),
             human_readable_name: String::new(),

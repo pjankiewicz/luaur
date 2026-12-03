@@ -5,14 +5,6 @@
 //! The two `ScopedFastFlag` members both default to `true` in the C++ in-class
 //! initializers (`sff_DebugLuauFreezeArena{FFlag::DebugLuauFreezeArena, true}`,
 //! `sff_DebugLuauAlwaysShowConstraintSolvingIncomplete{..., true}`).
-//!
-//! NOTE on the name table / allocator: `AstNameTable::new` stores a raw
-//! `*mut Allocator` into the table. We construct against the *local* `allocator`
-//! and then move both into the returned struct, so that stored pointer is left
-//! dangling at the struct's final address. That is intentional and safe here:
-//! every parse entry point (`parse` / `try_parse` / `match_parse_error`) calls
-//! `name_table.rebind_allocator(&mut self.allocator)` before interning, so the
-//! table always points at the allocator at its *current* address.
 use crate::records::fixture::Fixture;
 use crate::records::test_config_resolver::TestConfigResolver;
 use crate::records::test_file_resolver::TestFileResolver;
@@ -26,8 +18,8 @@ use luaur_ast::records::ast_name_table::AstNameTable;
 
 impl Default for Fixture {
     fn default() -> Self {
-        let mut allocator = Allocator::allocator();
-        let name_table = AstNameTable::new(&mut allocator);
+        let allocator = Allocator::allocator();
+        let name_table = AstNameTable::new();
 
         Fixture {
             sff_debug_luau_freeze_arena: ScopedFastFlag::new(

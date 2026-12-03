@@ -747,7 +747,7 @@ fn split_top_level_statements(src: &str) -> Vec<String> {
     use luaur_ast::records::parser::Parser;
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let parse_result = Parser::parse(
         src,
         src.len(),

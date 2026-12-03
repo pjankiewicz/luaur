@@ -36,25 +36,17 @@ fn compiler_integer_type() {
     let source1 = "local a = 9999999999999999999999999i";
     let source2 = "local a = 2.37i";
 
-    use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
-    struct NoEncoder;
-    impl BytecodeEncoder for NoEncoder {
-        fn encode(&mut self, _data: &mut [u32]) {}
-    }
-    let no_encoder: *mut dyn BytecodeEncoder =
-        core::ptr::null_mut::<NoEncoder>() as *mut dyn BytecodeEncoder;
-
     let bc1 = luaur_compiler::functions::compile::compile(
         &source1.to_string(),
         &luaur_compiler::records::compile_options::CompileOptions::default(),
         &luaur_ast::records::parse_options::ParseOptions::default(),
-        no_encoder,
+        None,
     );
     let bc2 = luaur_compiler::functions::compile::compile(
         &source2.to_string(),
         &luaur_compiler::records::compile_options::CompileOptions::default(),
         &luaur_ast::records::parse_options::ParseOptions::default(),
-        no_encoder,
+        None,
     );
 
     // 0 acts as a special marker for error bytecode

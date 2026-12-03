@@ -12,7 +12,7 @@ fn parser_parse_type_name() {
 
     let code = String::from("<A>(A, string, boolean?) -> number");
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
 
     let result: ParseNodeResult<luaur_ast::records::ast_type::AstType> =
         Parser::parse_type_c_char_usize_ast_name_table_allocator_parse_options(

@@ -32,7 +32,7 @@ fn with_lexer<R>(input: &[u8], f: impl FnOnce(&mut Lexer) -> R) -> R {
     buf.push(0);
     let size = input.len();
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut lexer = Lexer::new(
         buf.as_ptr() as *const c_char,
         size,

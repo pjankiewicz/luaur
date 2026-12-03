@@ -11,15 +11,8 @@ use crate::sys::*;
 use crate::traits::FromLuaMulti;
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_compiler::functions::compile::compile as compiler_compile;
 use luaur_compiler::records::compile_options::CompileOptions;
-
-/// No-op bytecode encoder (same as the umbrella crate's `NoopEncoder`).
-struct NoopEncoder;
-impl BytecodeEncoder for NoopEncoder {
-    fn encode(&mut self, _data: &mut [u32]) {}
-}
 
 /// A not-yet-executed piece of Lua source.
 ///
@@ -95,14 +88,8 @@ impl Chunk {
             None => CompileOptions::default(),
         };
         let parse_options = ParseOptions::default();
-        let mut encoder = NoopEncoder;
         let owned = self.source.clone();
-        let blob = compiler_compile(
-            &owned,
-            &options,
-            &parse_options,
-            &mut encoder as *mut dyn BytecodeEncoder,
-        );
+        let blob = compiler_compile(&owned, &options, &parse_options, None);
         let bytes = blob.into_bytes();
         // A leading 0 byte is the compiler's error marker.
         if bytes.first() == Some(&0u8) {

@@ -15,12 +15,6 @@ use luaur_ast::records::parser::Parser;
 
 impl Fixture {
     pub fn parse(&mut self, source: &str, parse_options: &ParseOptions) -> *mut AstStatBlock {
-        // Re-point the name table at the allocator's *current* address: the
-        // fixture (and its allocator) may have been moved since construction,
-        // which would leave the table's stored allocator pointer dangling.
-        self.name_table
-            .rebind_allocator(&mut self.allocator as *mut _);
-
         let result = Parser::parse(
             source,
             source.len(),

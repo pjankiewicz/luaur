@@ -49,7 +49,7 @@ fn frontend_parse_just_a_type() {
 
     let mut arena = TypeArena::default();
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let _builtin_types = BuiltinTypes::builtin_types();
     let mut ice_handler = InternalErrorReporter::default();
     let limits = TypeCheckLimits::default();

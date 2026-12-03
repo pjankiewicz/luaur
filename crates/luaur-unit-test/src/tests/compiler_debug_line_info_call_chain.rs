@@ -5,7 +5,7 @@ fn compiler_debug_line_info_call_chain() {
     use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
     use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw_bytecode_builder_string_compile_options_parse_options;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES);
 
     let source = String::from("\nlocal Foo = ...\n\nFoo\n:Bar(1)\n:Baz(2)\n.Qux(3)\n");

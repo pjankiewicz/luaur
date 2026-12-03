@@ -6,8 +6,6 @@ use luaur_ast::records::parser::Parser;
 
 impl DataFlowGraphFixture {
     pub fn dfg(&mut self, code: &str) {
-        self.names.rebind_allocator(&mut self.allocator as *mut _);
-
         let result = Parser::parse(
             code,
             code.len(),

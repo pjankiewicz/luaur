@@ -4,7 +4,7 @@ fn compiler_debug_remarks() {
     use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
     use luaur_common::enums::luau_opcode::LuauOpcode;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_REMARKS);
 
     let fid = bcb.begin_function(0, false);

@@ -17,7 +17,7 @@ fn pretty_printer_roundtrip_types() {
         local it:{x:number}&{y:number}
     "#;
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
 
     let mut parse_result = Parser::parse(
         code,

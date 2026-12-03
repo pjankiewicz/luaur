@@ -27,9 +27,6 @@ use super::ast_json_encoder_support::*;
 #[test]
 fn ast_json_encoder_encode_ast_expr_error() {
     let mut fixture = JsonEncoderFixture::new();
-    fixture
-        .names
-        .rebind_allocator(&mut fixture.allocator as *mut _);
     let src = "a = ";
     let parse_result = Parser::parse(
         src,

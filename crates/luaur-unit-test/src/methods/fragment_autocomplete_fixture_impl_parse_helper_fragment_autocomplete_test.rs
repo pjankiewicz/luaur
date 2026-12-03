@@ -15,7 +15,6 @@ impl FragmentAutocompleteFixtureImpl {
             as *mut _;
         let names = alloc::sync::Arc::get_mut(&mut source.names)
             .expect("fresh fragment source name table must be unique");
-        names.rebind_allocator(allocator);
 
         let parse_result = unsafe {
             Parser::parse(

@@ -51,7 +51,7 @@ pub fn compile_file(
     stats.read_time += record_delta_time(&mut currts);
 
     let result = catch_unwind(AssertUnwindSafe(|| {
-        let mut bcb = BytecodeBuilder::new(None);
+        let mut bcb = BytecodeBuilder::new();
 
         let mut options = AssemblyOptions {
             target: assembly_target,
@@ -108,7 +108,7 @@ pub fn compile_file(
         stats.misc_time += record_delta_time(&mut currts);
 
         let mut allocator = Allocator::allocator();
-        let mut names = AstNameTable::new(&mut allocator);
+        let mut names = AstNameTable::new();
         let mut parse_options = ParseOptions::default();
         parse_options.store_cst_data = unsafe { globalOptions.parseCst };
 

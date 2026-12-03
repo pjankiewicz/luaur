@@ -13,10 +13,6 @@ impl Fixture {
         let mut options = ParseOptions::default();
         options.allow_declaration_syntax = true;
 
-        // See `fixture_parse.rs` — keep the name table pointed at the live allocator.
-        self.name_table
-            .rebind_allocator(&mut self.allocator as *mut _);
-
         let result = Parser::parse(
             source.as_str(),
             source.len(),

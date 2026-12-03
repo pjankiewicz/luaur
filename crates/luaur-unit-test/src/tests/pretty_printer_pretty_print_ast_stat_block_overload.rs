@@ -33,7 +33,7 @@ fn pretty_printer_pretty_print_ast_stat_block_overload() {
 
     let code = "local a = 1";
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut result = Parser::parse(
         code,
         code.len(),

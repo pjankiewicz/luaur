@@ -8,7 +8,7 @@ fn compiler_debug_locals2() {
     let source =
         String::from("\nfunction foo(x)\n    repeat\n        local a, b\n    until true\nend\n");
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(
         BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES | BytecodeBuilder::DUMP_LOCALS,
     );

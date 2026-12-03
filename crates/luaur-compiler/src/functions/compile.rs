@@ -1,3 +1,4 @@
+use alloc::boxed::Box;
 use alloc::string::String;
 use luaur_ast::records::allocator::Allocator;
 use luaur_ast::records::ast_name_table::AstNameTable;
@@ -13,16 +14,20 @@ use crate::functions::compile_or_throw_compiler::compile_or_throw_bytecode_build
 use crate::records::compile_error::CompileError;
 use crate::records::compile_options::CompileOptions;
 
+/// Compile `source` to a bytecode blob (or a serialized error blob).
+///
+/// `encoder` corresponds to the C++ `BytecodeEncoder* encoder = nullptr`
+/// parameter: `None` means no encoder.
 pub fn compile(
     source: &String,
     options: &CompileOptions,
     parse_options: &ParseOptions,
-    encoder: *mut dyn BytecodeEncoder,
+    encoder: Option<Box<dyn BytecodeEncoder>>,
 ) -> String {
     LUAU_TIMETRACE_SCOPE!("compile", "Compiler");
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let result: ParseResult = Parser::parse(
         source.as_str(),
         source.len(),
@@ -42,7 +47,10 @@ pub fn compile(
     }
 
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut bcb = BytecodeBuilder::new(Some(encoder));
+        let mut bcb = match encoder {
+            Some(encoder) => BytecodeBuilder::with_encoder(encoder),
+            None => BytecodeBuilder::new(),
+        };
         compile_or_throw_bytecode_builder_parse_result_ast_name_table_compile_options(
             &mut bcb, &result, &mut names, options,
         );

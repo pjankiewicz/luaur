@@ -20,7 +20,7 @@ impl FeedbackVectorFixture {
         let l = StateRef::new(state).expect("lua_newstate failed");
 
         Self {
-            bcb: BytecodeBuilder::new(None),
+            bcb: BytecodeBuilder::new(),
             l,
             on_inline: None,
         }

@@ -50,7 +50,7 @@ fn module_is_within_comment_parse_result() {
     );
 
     let mut alloc = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut alloc);
+    let mut names = AstNameTable::new();
     let mut parse_options = ParseOptions::default();
     parse_options.capture_comments = true;
     let parse_result = Parser::parse(&src, src.len(), &mut names, &mut alloc, parse_options);

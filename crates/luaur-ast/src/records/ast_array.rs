@@ -8,9 +8,13 @@ impl<T> AstArray<T> {
     /// The elements as a slice. C++ `AstArray` exposes `begin()`/`end()` over
     /// `[data, data + size)`; the arena keeps the backing storage alive.
     ///
-    /// # Safety note
-    /// `data`/`size` come from the arena allocator and are always a valid region
-    /// (or `data == null` with `size == 0`), so this is sound for live nodes.
+    /// # Soundness caveat
+    /// This is only sound when `data`/`size` describe a live region, as they do
+    /// for arrays the parser allocates in an `Allocator` that is still alive.
+    /// The fields are public, so an `AstArray` built by hand with a wrong
+    /// `size` or a dangling `data` makes this read out of bounds. Like the rest
+    /// of the pointer-based AST, this is a documented Phase 1 contract (see
+    /// ROADMAP.md); moving the AST to owned/indexed storage is Phase 2 work.
     pub fn as_slice(&self) -> &[T] {
         if self.data.is_null() {
             &[]

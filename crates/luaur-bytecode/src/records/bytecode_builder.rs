@@ -20,7 +20,17 @@ use luaur_common::records::dense_hash_map::DenseHashMap;
 use luaur_common::records::dense_hash_table::DenseEqDefault;
 use luaur_common::type_aliases::dense_hash_default::DenseHashDefault;
 
-#[derive(Debug, Clone)]
+/// An owned bytecode encoder. A newtype so `BytecodeBuilder` can stay `Debug`
+/// without requiring `BytecodeEncoder: Debug`.
+pub struct EncoderBox(pub alloc::boxed::Box<dyn BytecodeEncoder>);
+
+impl core::fmt::Debug for EncoderBox {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("EncoderBox(..)")
+    }
+}
+
+#[derive(Debug)]
 pub struct BytecodeBuilder {
     pub(crate) functions: Vec<Function>,
     pub(crate) current_function: u32,
@@ -63,7 +73,9 @@ pub struct BytecodeBuilder {
     pub(crate) debug_remarks: Vec<(u32, u32)>,
     pub(crate) debug_remark_buffer: String,
 
-    pub(crate) encoder: Option<*mut dyn BytecodeEncoder>,
+    /// C++ holds a borrowed `BytecodeEncoder*`; the port owns the encoder so the
+    /// builder can never call through a dangling or null pointer (issue #43).
+    pub(crate) encoder: Option<EncoderBox>,
     pub(crate) bytecode: String,
 
     pub(crate) dump_flags: u32,

@@ -14,7 +14,7 @@ fn pretty_printer_pretty_print_to_string() {
     let code = "local a: string = 'hello'";
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let parse_result = Parser::parse(
         code,
         code.len(),

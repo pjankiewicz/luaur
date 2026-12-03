@@ -14,7 +14,7 @@ impl BytecodeCompilerFixture {
         optimization_level: i32,
     ) -> Option<(String, Vec<String>)> {
         let mut allocator = Allocator::allocator();
-        let mut names = AstNameTable::new(&mut allocator);
+        let mut names = AstNameTable::new();
         let result = Parser::parse(
             src,
             src.len(),
@@ -27,7 +27,7 @@ impl BytecodeCompilerFixture {
             return None;
         }
 
-        let mut bcb = BytecodeBuilder::new(None);
+        let mut bcb = BytecodeBuilder::new();
         bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
         let mut opts = CompileOptions::default();

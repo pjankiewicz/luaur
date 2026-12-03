@@ -14,7 +14,7 @@ pub fn model_function(source: *const c_char) -> u64 {
         .expect("CostModel source must be valid UTF-8");
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let result = Parser::parse(
         source,
         source.len(),

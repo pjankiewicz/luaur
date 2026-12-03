@@ -1,14 +1,10 @@
 use crate::records::require_tracer_fixture::RequireTracerFixture;
-use luaur_ast::records::allocator::Allocator;
 use luaur_ast::records::ast_stat_block::AstStatBlock;
 use luaur_ast::records::parse_options::ParseOptions;
 use luaur_ast::records::parser::Parser;
 
 impl RequireTracerFixture {
     pub fn parse(&mut self, src: &str) -> *mut AstStatBlock {
-        self.names
-            .rebind_allocator(&mut *self.allocator as *mut Allocator);
-
         let result = Parser::parse(
             src,
             src.len(),

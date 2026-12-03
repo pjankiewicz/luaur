@@ -63,7 +63,7 @@ fn is<T: AstNodeClass>(node: *mut c_void) -> bool {
 /// Parse `src` (requiring no errors) and hand the root block to `f`.
 fn with_block(src: &str, f: impl FnOnce(*mut AstStatBlock)) {
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let result = Parser::parse(
         src,
         src.len(),

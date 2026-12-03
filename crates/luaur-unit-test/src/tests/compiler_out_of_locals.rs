@@ -23,7 +23,7 @@ fn compiler_out_of_locals() {
 
     let parse_options = ParseOptions::default();
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
 
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         compile_or_throw_bytecode_builder_string_compile_options_parse_options(

@@ -18,7 +18,7 @@ pub fn pretty_print_string_view_parse_options_bool_bool(
     options.store_cst_data = true;
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut parse_result = Parser::parse(source, source.len(), &mut names, &mut allocator, options);
 
     let has_errors = !parse_result.errors.is_empty();

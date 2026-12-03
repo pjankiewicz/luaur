@@ -9,7 +9,7 @@ fn compiler_capture_self() {
 
     let _emit_call_fb = ScopedFastFlag::new(&LuauEmitCallFeedback, true);
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
     let source = String::from("local MaterialsListClass = {}\n\nfunction MaterialsListClass:_MakeToolTip(guiElement, text)\n    local function updateTooltipPosition()\n        self._tweakingTooltipFrame = 5\n    end\n\n    updateTooltipPosition()\nend\n\nreturn MaterialsListClass");
