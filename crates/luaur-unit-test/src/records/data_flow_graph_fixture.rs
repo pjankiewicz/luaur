@@ -23,8 +23,8 @@ pub struct DataFlowGraphFixture {
 
 impl Default for DataFlowGraphFixture {
     fn default() -> Self {
-        let mut allocator = Allocator::allocator();
-        let names = AstNameTable::new(&mut allocator);
+        let allocator = Allocator::allocator();
+        let names = AstNameTable::new();
 
         Self {
             dcr: ScopedFastFlag::new(&FFlag::DebugLuauForceOldSolver, false),

@@ -5,7 +5,7 @@ use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw
 use luaur_compiler::records::compile_options::CompileOptions;
 
 pub fn compile_type_table(source: &str) -> alloc::string::String {
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
     let mut options = CompileOptions::default();
     options.vector_type = c"Vector3".as_ptr();

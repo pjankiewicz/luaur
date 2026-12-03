@@ -91,12 +91,14 @@ fn shared_code_allocator_shared_allocation() {
     "#;
 
     let mut bytecode_size = 0usize;
-    let bytecode = luau_compile(
-        source.as_ptr() as *const c_char,
-        source.len(),
-        core::ptr::null_mut(),
-        &mut bytecode_size,
-    );
+    let bytecode = unsafe {
+        luau_compile(
+            source.as_ptr() as *const c_char,
+            source.len(),
+            core::ptr::null_mut(),
+            &mut bytecode_size,
+        )
+    };
     assert!(!bytecode.is_null());
 
     unsafe {

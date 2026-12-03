@@ -2,7 +2,6 @@ use alloc::string::String;
 use core::ffi::CStr;
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_compiler::functions::compile::compile;
 use luaur_compiler::records::compile_options::CompileOptions;
 use luaur_vm::functions::lua_tolstring::lua_tolstring;
@@ -10,21 +9,9 @@ use luaur_vm::functions::luau_load::luau_load;
 use luaur_vm::type_aliases::lua_state::lua_State;
 
 pub fn load(l: *mut lua_State, source: &String) -> Option<String> {
-    struct NoopEncoder;
-
-    impl BytecodeEncoder for NoopEncoder {
-        fn encode(&mut self, _data: &mut [u32]) {}
-    }
-
     let options = CompileOptions::default();
     let parse_options = ParseOptions::default();
-    let mut encoder = NoopEncoder;
-    let bytecode = compile(
-        source,
-        &options,
-        &parse_options,
-        &mut encoder as *mut dyn BytecodeEncoder,
-    );
+    let bytecode = compile(source, &options, &parse_options, None);
 
     unsafe {
         if luau_load(

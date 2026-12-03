@@ -5,7 +5,7 @@ fn compiler_compile_to_bytecode() {
     use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
     use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw_bytecode_builder_string_compile_options_parse_options;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
     let source = String::from("return 5, 6.5");

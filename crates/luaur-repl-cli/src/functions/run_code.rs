@@ -2,7 +2,6 @@ use alloc::string::String;
 use core::ffi::{c_char, CStr};
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_compiler::functions::compile::compile;
 use luaur_vm::functions::lua_checkstack::lua_checkstack;
 use luaur_vm::functions::lua_debugtrace::lua_debugtrace;
@@ -29,20 +28,10 @@ use crate::functions::copts::copts;
 pub unsafe fn run_code(l: *mut lua_State, source: &str) -> String {
     lua_checkstack(l, LUA_MINSTACK);
 
-    struct NoopEncoder;
-    impl BytecodeEncoder for NoopEncoder {
-        fn encode(&mut self, _data: &mut [u32]) {}
-    }
     let options = copts();
     let parse_options = ParseOptions::default();
-    let mut encoder = NoopEncoder;
     let source_owned: String = source.into();
-    let bytecode = compile(
-        &source_owned,
-        &options,
-        &parse_options,
-        &mut encoder as *mut dyn BytecodeEncoder,
-    );
+    let bytecode = compile(&source_owned, &options, &parse_options, None);
 
     if luau_load(
         l,

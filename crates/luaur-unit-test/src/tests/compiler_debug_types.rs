@@ -28,7 +28,7 @@ function foo(e: vector, f: mat3, g: sequence)
 end
 "#;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_TYPES);
     bcb.set_dump_source(source);
 

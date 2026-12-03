@@ -10,7 +10,7 @@ fn compiler_debug_source() {
         "\nlocal kSelectedBiomes = {\n    ['Mountains'] = true,\n    ['Canyons'] = true,\n    ['Dunes'] = true,\n    ['Arctic'] = true,\n    ['Lavaflow'] = true,\n    ['Hills'] = true,\n    ['Plains'] = true,\n    ['Marsh'] = true,\n    ['Water'] = true,\n}\nlocal result = \"\"\nfor k in pairs(kSelectedBiomes) do\n    result = result .. k\nend\nreturn result\n",
     );
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_SOURCE);
     bcb.set_dump_source(&source);
 

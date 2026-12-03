@@ -135,7 +135,7 @@ impl LoweringFixture {
         let source = unsafe { CStr::from_ptr(source) }
             .to_string_lossy()
             .into_owned();
-        let mut bcb = BytecodeBuilder::new(None);
+        let mut bcb = BytecodeBuilder::new();
         compile_or_throw_bytecode_builder_string_compile_options_parse_options(
             &mut bcb,
             &source,

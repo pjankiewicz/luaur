@@ -43,7 +43,7 @@ fn frontend_parse_types() {
         base: BuiltinsFixture::default(),
     };
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut arena = TypeArena::default();
 
     let mut parse_type = |fixture: &mut FrontendFixture, src: &str| {

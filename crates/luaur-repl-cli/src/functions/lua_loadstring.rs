@@ -2,7 +2,6 @@ use alloc::string::String;
 use core::ffi::c_char;
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_compiler::functions::compile::compile;
 use luaur_vm::functions::lua_insert::lua_insert;
 use luaur_vm::functions::lua_l_checklstring::lua_l_checklstring;
@@ -25,19 +24,9 @@ pub unsafe fn lua_loadstring(l: *mut lua_State) -> i32 {
     let source_bytes = core::slice::from_raw_parts(s as *const u8, len);
     let source: String = core::str::from_utf8_unchecked(source_bytes).into();
 
-    struct NoopEncoder;
-    impl BytecodeEncoder for NoopEncoder {
-        fn encode(&mut self, _data: &mut [u32]) {}
-    }
     let options = copts();
     let parse_options = ParseOptions::default();
-    let mut encoder = NoopEncoder;
-    let bytecode = compile(
-        &source,
-        &options,
-        &parse_options,
-        &mut encoder as *mut dyn BytecodeEncoder,
-    );
+    let bytecode = compile(&source, &options, &parse_options, None);
 
     if luau_load(
         l,

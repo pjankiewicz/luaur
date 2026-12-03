@@ -77,7 +77,7 @@ pub fn analyze_file(
     };
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let parse_options = ParseOptions::default();
     let parse_result = Parser::parse(
         source.as_str(),
@@ -95,7 +95,7 @@ pub fn analyze_file(
         return false;
     }
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     let options = copts();
     let compile_result = catch_unwind(AssertUnwindSafe(|| {
         compile_or_throw_bytecode_builder_parse_result_ast_name_table_compile_options(

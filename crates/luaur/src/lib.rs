@@ -90,18 +90,8 @@ pub mod prelude {
 }
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_compiler::functions::compile::compile as compiler_compile;
 use luaur_compiler::records::compile_options::CompileOptions;
-
-/// A no-op bytecode encoder — the compiler requires an encoder, and the default
-/// (no encryption / no transform) one simply leaves the words untouched, exactly
-/// like Luau's own `BytecodeEncoder` base class.
-struct NoopEncoder;
-
-impl BytecodeEncoder for NoopEncoder {
-    fn encode(&mut self, _data: &mut [u32]) {}
-}
 
 /// Compile Luau `source` to bytecode using default compile/parse options.
 ///
@@ -112,15 +102,9 @@ impl BytecodeEncoder for NoopEncoder {
 pub fn compile(source: &str) -> core::result::Result<Vec<u8>, String> {
     let options = CompileOptions::default();
     let parse_options = ParseOptions::default();
-    let mut encoder = NoopEncoder;
     let owned = source.to_string();
 
-    let blob = compiler_compile(
-        &owned,
-        &options,
-        &parse_options,
-        &mut encoder as *mut dyn BytecodeEncoder,
-    );
+    let blob = compiler_compile(&owned, &options, &parse_options, None);
 
     let bytes = blob.into_bytes();
     // A leading 0 byte is the compiler's error marker (valid bytecode starts with

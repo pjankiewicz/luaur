@@ -118,12 +118,14 @@ impl LoweringFixture {
 
         let source_bytes = unsafe { CStr::from_ptr(source) }.to_bytes();
         let mut bytecode_size = 0usize;
-        let bytecode = luau_compile(
-            source,
-            source_bytes.len(),
-            &mut compile_options,
-            &mut bytecode_size,
-        );
+        let bytecode = unsafe {
+            luau_compile(
+                source,
+                source_bytes.len(),
+                &mut compile_options,
+                &mut bytecode_size,
+            )
+        };
         assert!(!bytecode.is_null());
 
         let state =

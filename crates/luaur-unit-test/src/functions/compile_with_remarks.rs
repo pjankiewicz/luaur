@@ -25,7 +25,7 @@ use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw
 use luaur_compiler::records::compile_options::CompileOptions;
 
 pub fn compile_with_remarks(source: &str) -> alloc::string::String {
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_SOURCE | BytecodeBuilder::DUMP_REMARKS);
     bcb.set_dump_source(source);
 

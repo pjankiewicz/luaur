@@ -77,7 +77,7 @@ impl TypeFunctionRuntime {
         // Construct ParseResult containing the type function
         // Allocator allocator; AstNameTable names(allocator);
         let mut allocator = Allocator::allocator();
-        let mut names = AstNameTable::new(&mut allocator);
+        let mut names = AstNameTable::new();
 
         // AstExpr* exprFunction = function->body;
         let mut expr_function: *mut AstExpr = (*function).body as *mut AstExpr;

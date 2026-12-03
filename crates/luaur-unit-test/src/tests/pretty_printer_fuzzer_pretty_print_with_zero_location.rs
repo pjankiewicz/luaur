@@ -21,7 +21,7 @@ end
     parse_options.capture_comments = true;
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut parse_result = Parser::parse(
         example,
         example.len(),

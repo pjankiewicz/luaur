@@ -9,7 +9,7 @@ fn compiler_debug_line_info_assignment() {
 
     let _scoped_flag = ScopedFastFlag::new(&FFlag::LuauCompileDuptableConstantPack2, true);
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES);
 
     let source = String::from(

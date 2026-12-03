@@ -23,7 +23,7 @@ where
     Action: FnMut(&Vec<String>, String) -> Error,
 {
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut lexer = Lexer::new(
         contents.as_ptr() as *const core::ffi::c_char,
         contents.len(),

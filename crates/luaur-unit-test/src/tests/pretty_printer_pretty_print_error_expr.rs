@@ -12,7 +12,7 @@ fn pretty_printer_pretty_print_error_expr() {
     let code = "local a = f:-";
 
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     let mut parse_result = Parser::parse(
         code,
         code.len(),

@@ -15,7 +15,7 @@ fn compiler_loop_continue_until() {
     assert_eq!(actual.trim(), expected.trim());
 
     // it's however invalid to use locals if they are defined after continue
-    let bytecode = &mut luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new(None);
+    let bytecode = &mut luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new();
     let source = r#"
 repeat
     local r = math.random()
@@ -57,7 +57,7 @@ until rr < 0.5
     assert_eq!(actual.trim(), expected.trim());
 
     // but not if the function just refers to an upvalue
-    let bytecode = &mut luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new(None);
+    let bytecode = &mut luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new();
     let source = r#"
 repeat
     local r = math.random()

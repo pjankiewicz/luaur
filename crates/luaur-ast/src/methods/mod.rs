@@ -85,7 +85,6 @@ pub mod ast_name_table_get_or_add_lexer;
 pub mod ast_name_table_get_or_add_lexer_alt_b;
 pub mod ast_name_table_get_or_add_with_type;
 pub mod ast_name_table_get_with_type;
-pub mod ast_name_table_rebind_allocator;
 pub mod ast_node_as_ast;
 pub mod ast_node_as_ast_alt_b;
 pub mod ast_node_as_attr;

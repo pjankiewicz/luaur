@@ -7,7 +7,7 @@ fn compiler_as_constant() {
 
     let source = String::from("--!strict\nreturn (1 + 2) :: number\n");
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE);
 
     let options = luaur_compiler::records::compile_options::CompileOptions::default();

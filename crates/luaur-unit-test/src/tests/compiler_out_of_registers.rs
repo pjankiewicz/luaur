@@ -23,7 +23,7 @@ fn compiler_out_of_registers() {
 
     source += "42))\n";
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
 
     let options = luaur_compiler::records::compile_options::CompileOptions::default();
     let parse_options = luaur_ast::records::parse_options::ParseOptions::default();

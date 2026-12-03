@@ -65,7 +65,7 @@ fn run() -> i32 {
     // The `AstNameTable` keeps a `*mut Allocator`, so both are boxed for a stable
     // address (mirrors the parser test `Fixture`).
     let mut allocator = alloc::boxed::Box::new(Allocator::allocator());
-    let mut names = alloc::boxed::Box::new(AstNameTable::new(&mut allocator));
+    let mut names = alloc::boxed::Box::new(AstNameTable::new());
 
     // ParseOptions options; options.captureComments = true; options.allowDeclarationSyntax = true;
     let mut options = ParseOptions::default();

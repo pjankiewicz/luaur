@@ -5,7 +5,7 @@ fn compiler_recursion_parse_return_table_constructor() {
     use crate::records::recursion_limit_fixture::RecursionLimitFixture;
 
     let mut fixture = RecursionLimitFixture {
-        bcb: luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new(None),
+        bcb: luaur_bytecode::records::bytecode_builder::BytecodeBuilder::new(),
         reps: 1510,
         find_limit: false,
     };

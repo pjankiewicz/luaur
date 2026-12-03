@@ -5,7 +5,7 @@ use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw
 use luaur_compiler::records::compile_options::CompileOptions;
 
 pub fn compile_function_0_coverage(source: &str, level: i32) -> alloc::string::String {
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES);
     let source = alloc::string::String::from(source);
     let mut options = CompileOptions::default();

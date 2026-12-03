@@ -4,8 +4,8 @@ use luaur_ast::records::allocator::Allocator;
 use luaur_ast::records::ast_name_table::AstNameTable;
 
 pub fn require_tracer_fixture_require_tracer_fixture() -> RequireTracerFixture {
-    let mut allocator = Box::new(Allocator::allocator());
-    let names = Box::new(AstNameTable::new(&mut allocator));
+    let allocator = Box::new(Allocator::allocator());
+    let names = Box::new(AstNameTable::new());
 
     RequireTracerFixture {
         allocator,

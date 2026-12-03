@@ -32,7 +32,7 @@ fn compiler_debug_locals() {
      end\n",
     );
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(
         BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES | BytecodeBuilder::DUMP_LOCALS,
     );

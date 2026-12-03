@@ -13,7 +13,7 @@ fn compiler_integer_bcb() {
 
     let source = String::from("function foo()\nlocal a = 123i\nreturn a\nend");
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_TYPES);
     bcb.set_dump_source(&source);
 

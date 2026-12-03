@@ -37,7 +37,7 @@ fn compiler_jump_trampoline() {
     source.push_str("end\n");
     source.push_str("return sum\n");
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(
         BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LOCALS | BytecodeBuilder::DUMP_TYPES,
     );

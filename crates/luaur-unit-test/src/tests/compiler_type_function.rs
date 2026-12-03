@@ -6,7 +6,7 @@ fn compiler_type_function() {
     use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw_bytecode_builder_string_compile_options_parse_options;
     use luaur_compiler::records::compile_options::CompileOptions;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     let options = CompileOptions::default();
     let parse_options = ParseOptions::default();
 

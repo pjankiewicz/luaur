@@ -12,7 +12,7 @@ use luaur::ast::records::parser::Parser;
 fn parse(source: &str) -> ParseResult {
     // The arena allocator owns every AST node; the name table interns identifiers.
     let mut allocator = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut allocator);
+    let mut names = AstNameTable::new();
     Parser::parse(
         source,
         source.len(),

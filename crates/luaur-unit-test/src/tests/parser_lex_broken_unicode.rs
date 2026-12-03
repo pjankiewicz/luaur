@@ -1,7 +1,6 @@
 #[cfg(test)]
 #[test]
 fn parser_lex_broken_unicode() {
-    use luaur_ast::records::allocator::Allocator;
     use luaur_ast::records::ast_name_table::AstNameTable;
     use luaur_ast::records::lexeme::Lexeme;
     use luaur_ast::records::lexeme::Type;
@@ -10,8 +9,7 @@ fn parser_lex_broken_unicode() {
     use luaur_ast::records::position::Position;
 
     let test_input = [0xFFu8, 0xFE, 0xE2, 0x98, 0x83, 0xE2, 0x80, 0xA4];
-    let mut alloc = Allocator::allocator();
-    let mut names = AstNameTable::new(&mut alloc);
+    let mut names = AstNameTable::new();
     let mut lexer = Lexer::new(
         test_input.as_ptr() as *const core::ffi::c_char,
         test_input.len(),

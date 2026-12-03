@@ -1,15 +1,32 @@
-use crate::records::bytecode_builder::BytecodeBuilder;
+use crate::records::bytecode_builder::{BytecodeBuilder, EncoderBox};
 use crate::records::bytecode_encoder::BytecodeEncoder;
 use crate::records::constant_key::ConstantKey;
 use crate::records::string_ref::StringRef;
 use crate::records::table_shape::TableShape;
+use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
 use luaur_common::macros::luau_assert::LUAU_ASSERT;
 use luaur_common::records::dense_hash_map::DenseHashMap;
 
 impl BytecodeBuilder {
-    pub fn new(encoder: Option<*mut dyn BytecodeEncoder>) -> Self {
+    /// A builder with no bytecode encoder (C++ `BytecodeBuilder(nullptr)`).
+    pub fn new() -> Self {
+        Self::new_impl(None)
+    }
+
+    /// A builder that runs `encoder` over each function's instructions in
+    /// `end_function` (C++ `BytecodeBuilder(BytecodeEncoder* encoder)`).
+    pub fn with_encoder(encoder: Box<dyn BytecodeEncoder>) -> Self {
+        Self::new_impl(Some(EncoderBox(encoder)))
+    }
+
+    /// Take the encoder back out of the builder (e.g. to read state it kept).
+    pub fn take_encoder(&mut self) -> Option<Box<dyn BytecodeEncoder>> {
+        self.encoder.take().map(|EncoderBox(encoder)| encoder)
+    }
+
+    fn new_impl(encoder: Option<EncoderBox>) -> Self {
         let constant_map = DenseHashMap::new(ConstantKey {
             r#type: crate::enums::r#type::Type::Type_Nil,
             value: !0u64,

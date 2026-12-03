@@ -2,7 +2,6 @@ use alloc::string::String;
 use core::ffi::{c_char, CStr};
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_cli_lib::functions::normalize_path::normalize_path;
 use luaur_cli_lib::functions::read_file::read_file;
 use luaur_code_gen::functions::luau_codegen_compile::luau_codegen_compile;
@@ -45,19 +44,9 @@ pub unsafe fn run_file(name: &str, gl: *mut lua_State, repl: bool) -> bool {
 
     let chunkname = String::from("@") + &normalize_path(name) + "\0";
 
-    struct NoopEncoder;
-    impl BytecodeEncoder for NoopEncoder {
-        fn encode(&mut self, _data: &mut [u32]) {}
-    }
     let options = copts();
     let parse_options = ParseOptions::default();
-    let mut encoder = NoopEncoder;
-    let bytecode = compile(
-        &source,
-        &options,
-        &parse_options,
-        &mut encoder as *mut dyn BytecodeEncoder,
-    );
+    let bytecode = compile(&source, &options, &parse_options, None);
 
     let status: i32 = if luau_load(
         l,

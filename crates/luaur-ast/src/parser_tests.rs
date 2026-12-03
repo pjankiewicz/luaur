@@ -75,7 +75,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Fixture {
         let mut allocator = Box::new(Allocator::allocator());
-        let names = Box::new(AstNameTable::new(&mut allocator));
+        let names = Box::new(AstNameTable::new());
         Fixture { allocator, names }
     }
 
@@ -1183,7 +1183,7 @@ fn lex_broken_unicode() {
     let test_input: &[u8] = b"\xFF\xFE\xE2\x98\x83\xE2\x80\xA4";
 
     let mut alloc = Box::new(Allocator::allocator());
-    let mut table = Box::new(AstNameTable::new(&mut alloc));
+    let mut table = Box::new(AstNameTable::new());
     let mut lexer = Lexer::new(
         test_input.as_ptr() as *const core::ffi::c_char,
         test_input.len(),

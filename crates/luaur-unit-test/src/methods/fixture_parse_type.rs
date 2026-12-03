@@ -6,8 +6,6 @@ use luaur_analysis::type_aliases::type_id::TypeId;
 
 impl Fixture {
     pub fn parse_type(&mut self, src: &str) -> TypeId {
-        self.name_table
-            .rebind_allocator(&mut self.allocator as *mut _);
         self.get_frontend();
 
         let frontend = self

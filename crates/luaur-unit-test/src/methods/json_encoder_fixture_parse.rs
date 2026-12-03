@@ -8,8 +8,6 @@ impl JsonEncoderFixture {
         let mut options = ParseOptions::default();
         options.allow_declaration_syntax = true;
 
-        self.names.rebind_allocator(&mut self.allocator as *mut _);
-
         Parser::parse(
             src,
             src.len(),

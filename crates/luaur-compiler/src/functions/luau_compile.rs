@@ -9,7 +9,26 @@ use luaur_ast::records::parser::Parser;
 use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
 use luaur_common::macros::luau_assert::LUAU_ASSERT;
 
-pub fn luau_compile(
+// C++ copies `lua_CompileOptions` into `Luau::CompileOptions` byte-for-byte;
+// the two `#[repr(C)]` structs must keep the same layout.
+const _: () = assert!(
+    core::mem::size_of::<LuaCompileOptions>() == core::mem::size_of::<CompileOptions>()
+        && core::mem::align_of::<LuaCompileOptions>() == core::mem::align_of::<CompileOptions>()
+);
+
+/// C API `luau_compile`: compile `size` bytes at `source` and return a
+/// `malloc`-allocated bytecode blob, storing its length in `*outsize`.
+///
+/// # Safety
+///
+/// - `source` must be valid for reads of `size` bytes.
+/// - `options` must be null or point to a valid `LuaCompileOptions` whose
+///   pointer fields are themselves null or valid as documented for the C API.
+/// - `outsize` must be non-null and valid for writes.
+///
+/// The returned pointer (null if allocation fails) must be released with `free`.
+/// Rust callers should prefer `luaur_compiler::functions::compile::compile`.
+pub unsafe fn luau_compile(
     source: *const c_char,
     size: usize,
     options: *mut LuaCompileOptions,
@@ -28,7 +47,7 @@ pub fn luau_compile(
         let source_rust = core::str::from_utf8_unchecked(source_str).to_string();
 
         let mut allocator = Allocator::allocator();
-        let mut names = AstNameTable::new(&mut allocator);
+        let mut names = AstNameTable::new();
         let parse_options = ParseOptions::default();
         let result = Parser::parse(
             source_rust.as_str(),
@@ -40,7 +59,7 @@ pub fn luau_compile(
 
         let bytecode = if result.errors.is_empty() {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                let mut bcb = BytecodeBuilder::new(None);
+                let mut bcb = BytecodeBuilder::new();
                 compile_or_throw_bytecode_builder_parse_result_ast_name_table_compile_options(
                     &mut bcb, &result, &mut names, &opts,
                 );

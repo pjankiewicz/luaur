@@ -1,6 +1,6 @@
 use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct RecursionLimitFixture {
     pub(crate) bcb: BytecodeBuilder,
     pub(crate) reps: i32,

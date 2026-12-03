@@ -5,7 +5,7 @@ fn compiler_debug_line_info_while() {
     use luaur_bytecode::records::bytecode_builder::BytecodeBuilder;
     use luaur_compiler::functions::compile_or_throw_compiler_alt_b::compile_or_throw_bytecode_builder_string_compile_options_parse_options;
 
-    let mut bcb = BytecodeBuilder::new(None);
+    let mut bcb = BytecodeBuilder::new();
     bcb.set_dump_flags(BytecodeBuilder::DUMP_CODE | BytecodeBuilder::DUMP_LINES);
 
     let source = String::from("\nlocal count = 0\nwhile true do\n    count += 1\n    if count > 1 then\n        print(\"done!\")\n        break\n    end\nend\n");

@@ -2,7 +2,6 @@ use alloc::string::String;
 use core::ffi::{c_char, c_void, CStr};
 
 use luaur_ast::records::parse_options::ParseOptions;
-use luaur_bytecode::records::bytecode_encoder::BytecodeEncoder;
 use luaur_cli_lib::functions::read_file::read_file;
 use luaur_code_gen::functions::luau_codegen_compile::luau_codegen_compile;
 use luaur_compiler::functions::compile::compile;
@@ -47,21 +46,10 @@ pub unsafe fn load(
     let mut status: i32 = lua_Status::LUA_OK as i32;
 
     if let Some(ref source) = contents {
-        // now we can compile & run module on the new thread
-        struct NoopEncoder;
-        impl BytecodeEncoder for NoopEncoder {
-            fn encode(&mut self, _data: &mut [u32]) {}
-        }
         let options = (req.copts.unwrap())();
         let parse_options = ParseOptions::default();
-        let mut encoder = NoopEncoder;
         let source_owned: String = source.clone();
-        let bytecode = compile(
-            &source_owned,
-            &options,
-            &parse_options,
-            &mut encoder as *mut dyn BytecodeEncoder,
-        );
+        let bytecode = compile(&source_owned, &options, &parse_options, None);
         status = luau_load(
             ml,
             chunkname,

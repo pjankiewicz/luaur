@@ -1,4 +1,4 @@
-use crate::records::bytecode_builder::BytecodeBuilder;
+use crate::records::bytecode_builder::{BytecodeBuilder, EncoderBox};
 use alloc::string::String;
 use luaur_common::macros::luau_assert::LUAU_ASSERT;
 
@@ -61,10 +61,8 @@ impl BytecodeBuilder {
             func.data.reserve(32 + self.insns.len() * 7);
         }
 
-        if let Some(encoder) = self.encoder {
-            unsafe {
-                (*encoder).encode(&mut self.insns);
-            }
+        if let Some(EncoderBox(encoder)) = self.encoder.as_mut() {
+            encoder.encode(&mut self.insns);
         }
 
         let mut data = String::new();
