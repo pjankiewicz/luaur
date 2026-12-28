@@ -101,6 +101,11 @@ luaur = { version = "0.2", features = ["serde", "async", "macros"] }   # or "sen
 (`#[derive(UserData)]` / `#[derive(FromLua)]`). Compile-time checked Luau source macros are
 separate: enable `checked-macros` when you want `luaur::luau!` / `luaur::luau_file!`.
 
+`pure-strtod` has no mlua counterpart. It makes `tonumber` and string→number coercion use
+luaur's own scanner instead of the platform's C `strtod`, so the same text gives the same bits
+on every platform and in every locale. It is off by default because it changes some results:
+hex floats (`"0x1p4"`), `"inf"` and `"nan"` become `nil`, and hex past 64 bits saturates at 2^64.
+
 ### A type checker mlua can't have
 
 Because luaur ships Luau's **type checker**, not just its VM, you can type-check a script

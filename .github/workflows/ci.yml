@@ -88,6 +88,11 @@ jobs:
           cargo nextest run -p luaur-rt --locked --features send,async,serde,macros,typecheck
           cargo nextest run -p luaur --locked --features checked-macros
 
+      # `pure-strtod` exists to give the same answer on every platform, so unlike
+      # the combos above it runs on all of them.
+      - name: Test pure-strtod
+        run: cargo nextest run -p luaur-rt --locked --features pure-strtod
+
       - name: Doctests (luaur + luaur-rt)
         if: runner.os == 'Linux'
         run: cargo test --doc -p luaur -p luaur-rt --locked
