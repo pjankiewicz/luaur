@@ -46,6 +46,12 @@ typecheck = ["dep:luaur-analysis", "dep:luaur-config"]
 # `MaybeSend` (`+ Send`) bound as the synchronous callbacks. See
 # `tests/mlua_send_async.rs`.
 send = []
+# Read numbers from strings (`tonumber`, arithmetic coercion) the same way on
+# every platform and in every locale, with luaur's own scanner instead of the C
+# library's `strtod`. Off by default because it changes some results: hex floats
+# (`"0x1p4"`), `"inf"` and `"nan"` become `nil`, and hex past 64 bits saturates
+# at 2^64.
+pure-strtod = ["luaur-vm/pure-strtod"]
 
 [dependencies]
 luaur-common = { path = "../luaur-common", version = "0.2.0" }
