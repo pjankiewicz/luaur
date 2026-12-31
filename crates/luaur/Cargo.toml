@@ -47,6 +47,7 @@ async = ["luaur-rt/async"]
 serde = ["luaur-rt/serde"]
 send = ["luaur-rt/send"]
 macros = ["luaur-rt/macros"]
+pure-strtod = ["luaur-rt/pure-strtod"]
 # Compile-time checked Luau source macros (`luau!` / `luau_file!`). Kept
 # separate from `macros`, which forwards only the luaur-rt derive macro surface.
 checked-macros = ["typecheck", "dep:luaur-checked-macros"]

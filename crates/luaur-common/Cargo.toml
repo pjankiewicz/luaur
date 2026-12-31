@@ -22,6 +22,9 @@ native = ["std"]
 cli = ["native"]
 native-codegen = ["native"]
 wasm = ["dep:wasm-bindgen"]
+# Compile the pure-Rust string→number scanners (`strtod_shim`) on every target,
+# not only wasm. `luaur-vm`'s feature of the same name turns this on.
+pure-strtod = []
 
 # Platform clock sources for the profiler (get_clock_{timestamp,period}.rs). Only
 # the matching target's cfg block compiles, so each dependency is target-gated.

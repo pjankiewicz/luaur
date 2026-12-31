@@ -23,3 +23,8 @@ native = ["std"]
 cli = ["native"]
 native-codegen = ["native"]
 wasm = ["dep:wasm-bindgen"]
+# Read numbers from strings (`tonumber`, arithmetic coercion) with luaur's own
+# scanner instead of the platform's C `strtod`/`strtoul`, so the result does not
+# depend on the C library or the process's locale. Off by default because it
+# changes some results: hex floats, `inf` and `nan` are no longer numbers.
+pure-strtod = ["luaur-common/pure-strtod"]

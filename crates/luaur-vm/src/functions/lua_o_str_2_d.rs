@@ -1,3 +1,4 @@
+#[cfg(not(feature = "pure-strtod"))]
 use crate::macros::cast_num::cast_num;
 use crate::macros::luai_str_2_num::luai_str2num;
 
@@ -12,7 +13,18 @@ pub fn lua_o_str_2_d(s: *const core::ffi::c_char, result: *mut f64) -> i32 {
     unsafe {
         if *endptr == b'x' as core::ffi::c_char || *endptr == b'X' as core::ffi::c_char {
             // maybe an hexadecimal constant?
-            *result = cast_num!(strtoul(s, &mut endptr, 16));
+            #[cfg(not(feature = "pure-strtod"))]
+            {
+                *result = cast_num!(strtoul(s, &mut endptr, 16));
+            }
+            // Not `strtoul`: it negates "-0x10" in the unsigned type and has 32
+            // bits on Windows. Native `strtod` reads hex itself, so without the
+            // feature this branch is hardly used there; with it, all hex text
+            // comes this way.
+            #[cfg(feature = "pure-strtod")]
+            {
+                *result = luaur_common::strtod_shim::str_to_hex(s, &mut endptr);
+            }
         }
         if *endptr == b'\0' as core::ffi::c_char {
             return 1; // most common case
@@ -28,6 +40,7 @@ pub fn lua_o_str_2_d(s: *const core::ffi::c_char, result: *mut f64) -> i32 {
 }
 
 // Helper functions for C standard library functions not directly available in core
+#[cfg(not(feature = "pure-strtod"))]
 unsafe fn strtoul(
     s: *const core::ffi::c_char,
     endptr: *mut *mut core::ffi::c_char,
