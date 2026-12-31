@@ -20,11 +20,7 @@ fn parser_parse_interpolated_string_double_brace_begin() {
     if message.as_str() != expected_message {
         panic!(
             "Expected error message '{}', got '{}'",
-            expected_message,
-            unsafe {
-                core::ffi::CStr::from_ptr(message.as_ptr() as *const core::ffi::c_char)
-                    .to_string_lossy()
-            }
+            expected_message, message
         );
     }
 }
