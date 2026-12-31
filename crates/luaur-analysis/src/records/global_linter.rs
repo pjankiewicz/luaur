@@ -1,4 +1,5 @@
 use crate::type_aliases::type_id::TypeId;
+use alloc::ffi::CString;
 
 /// C++ `LintContext::Global` (`Analysis/src/Linter.cpp:22`).
 ///
@@ -9,10 +10,14 @@ use crate::type_aliases::type_id::TypeId;
 ///     std::optional<const char*> deprecated;
 /// };
 /// ```
+///
+/// C++ borrows `Binding::deprecatedSuggestion.c_str()`. A Rust `String` has no
+/// terminator to borrow, so this owns a NUL-terminated copy. An empty string
+/// means deprecated without a suggested replacement.
 #[derive(Debug, Clone)]
 pub struct Global {
     pub(crate) r#type: TypeId,
-    pub(crate) deprecated: Option<*const core::ffi::c_char>,
+    pub(crate) deprecated: Option<CString>,
 }
 
 impl Default for Global {
