@@ -3,6 +3,7 @@ use crate::macros::write_name::WRITE_NAME;
 use crate::macros::write_pair::WRITE_PAIR;
 use crate::macros::write_pair_string::WRITE_PAIR_STRING;
 use luaur_code_gen::records::function_stats::FunctionStats;
+use std::ffi::CString;
 
 pub fn serialize_function_stats(fp: *mut core::ffi::c_void, stats: &FunctionStats) {
     unsafe {
@@ -34,10 +35,12 @@ pub fn serialize_function_stats(fp: *mut core::ffi::c_void, stats: &FunctionStat
         // Given the constraints and the failure, we will implement the serialization manually
         // using the local fprintf to ensure it compiles.
 
+        // C++ passes `stats.name.c_str()`; a Rust `String` has no terminator.
+        let name = CString::new(stats.name.replace('\0', "")).unwrap_or_default();
         fprintf(
             fp,
             c"                    \"name\": \"%s\",\n".as_ptr(),
-            stats.name.as_ptr(),
+            name.as_ptr(),
         );
         fprintf(
             fp,

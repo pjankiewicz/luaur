@@ -15,7 +15,7 @@ impl AssemblyBuilderA64 {
         debug_assert!((src2 as i32) < size);
 
         self.place_bfm(
-            b"lsl".as_ptr() as *const core::ffi::c_char,
+            c"lsl".as_ptr(),
             dst,
             src1,
             -(src2 as i32),

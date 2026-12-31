@@ -38,6 +38,7 @@ pub mod join_string_utils_alt_b;
 pub mod read;
 pub mod read_var_int;
 pub mod read_var_int_64;
+pub mod register_bool_flags;
 pub mod release_thread;
 pub mod split;
 pub mod starts_with;

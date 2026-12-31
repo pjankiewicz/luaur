@@ -14,7 +14,7 @@ impl AssemblyBuilderA64 {
         CODEGEN_ASSERT!(src2 < size as u8);
 
         self.place_bfm(
-            b"lsr".as_ptr() as *const core::ffi::c_char,
+            c"lsr".as_ptr(),
             dst,
             src1,
             src2 as i32,

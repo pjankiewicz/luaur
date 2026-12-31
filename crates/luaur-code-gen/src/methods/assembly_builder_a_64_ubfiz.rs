@@ -10,7 +10,7 @@ impl AssemblyBuilderA64 {
         CODEGEN_ASSERT!(w > 0 && (f as i32 + w as i32) <= size);
 
         self.place_bfm(
-            b"ubfiz".as_ptr() as *const core::ffi::c_char,
+            c"ubfiz".as_ptr(),
             dst,
             src,
             (f as i32) * 100 + (w as i32),

@@ -1,37 +1,16 @@
-use core::sync::atomic::Ordering;
 use luaur_common::functions::is_analysis_flag_experimental::isAnalysisFlagExperimental;
-use luaur_common::records::f_value::{FValue, FValueList};
+use luaur_common::records::f_value::FValue;
 
+/// C++ `setLuauFlagsDefault()`: turns on every stable `Luau*` flag.
+///
+/// Known gap: the tools call this before any flag is registered
+/// (`register_bool_flags`), so it finds none and they run on the declared
+/// defaults, unlike the C++ tools.
 pub fn set_luau_flags_default() {
-    let mut flag_ptr = <bool as FValueList>::head().load(Ordering::Relaxed);
-
-    while !flag_ptr.is_null() {
-        let flag = unsafe { &*flag_ptr };
-
-        // The FValue fields 'name' and 'next' are pub(crate) in luau-common, so they are private to luau-cli-lib.
-        // However, the FValue struct is a #[repr(C)] struct. We can access the fields by casting to a local
-        // shadow struct with the same layout or by using pointer offsets.
-        // Given the FValue definition: { value: UnsafeCell<T>, dynamic: bool, name: *const c_char, next: UnsafeCell<*const FValue<T>>, ... }
-        #[repr(C)]
-        struct FValueLayout<T> {
-            value: core::cell::UnsafeCell<T>,
-            dynamic: bool,
-            name: *const core::ffi::c_char,
-            next: core::cell::UnsafeCell<*const FValue<T>>,
+    for flag in FValue::<bool>::registered() {
+        let name = flag.name();
+        if name.to_bytes().starts_with(b"Luau") && !isAnalysisFlagExperimental(name.as_ptr()) {
+            flag.set(true);
         }
-
-        let layout = unsafe { &*(flag_ptr as *const FValueLayout<bool>) };
-        let name_ptr = layout.name;
-
-        if !name_ptr.is_null() {
-            let name_cstr = unsafe { core::ffi::CStr::from_ptr(name_ptr) };
-            let name_bytes = name_cstr.to_bytes();
-
-            if name_bytes.starts_with(b"Luau") && !isAnalysisFlagExperimental(name_ptr) {
-                flag.set(true);
-            }
-        }
-
-        flag_ptr = unsafe { *layout.next.get() as *mut FValue<bool> };
     }
 }

@@ -91,6 +91,51 @@ fn cli_named_fflag_does_not_fail() {
 }
 
 #[test]
+fn cli_named_fflags_take_effect() {
+    // `const` declarations are parsed only while `LuauConst2` is on.
+    let (_dir, path) = write_script("p.luau", "const answer = 42\nprint(answer)\n");
+    let run = |fflags: &str| common::bin("luaur").arg(fflags).arg(&path).assert();
+
+    for on in [
+        "--fflags=LuauConst2=true",
+        "--fflags=LuauConst2",
+        "--fflags=LuauConst2=true,LuauCompileFoldOptimize=false",
+        "--fflags=false,LuauConst2=true",
+        "--fflags=true",
+    ] {
+        run(on)
+            .success()
+            .stdout(predicate::str::contains("42"))
+            .stderr(predicate::str::contains("Warning").not());
+    }
+    for off in [
+        "--fflags=LuauConst2=false",
+        "--fflags=true,LuauConst2=false",
+        "--fflags=false",
+    ] {
+        run(off).failure();
+    }
+}
+
+#[test]
+fn cli_reports_unknown_flags_and_values_by_name() {
+    let (_dir, path) = write_script("p.luau", "print('still runs')\n");
+    common::bin("luaur")
+        .arg("--fflags=LuauNoSuchFlag=true,LuauConst2=maybe,OtherFlag")
+        .arg(&path)
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("still runs"))
+        .stderr(
+            predicate::str::contains("unrecognized flag 'LuauNoSuchFlag'.\n")
+                .and(predicate::str::contains(
+                    "unrecognized value 'maybe' for flag 'LuauConst2'.\n",
+                ))
+                .and(predicate::str::contains("unrecognized flag 'OtherFlag'.\n")),
+        );
+}
+
+#[test]
 fn analyze_accepts_fflags_option() {
     let (_dir, path) = write_script("good.luau", "--!strict\nlocal x: number = 1\nreturn x\n");
     common::bin("luaur-analyze")
