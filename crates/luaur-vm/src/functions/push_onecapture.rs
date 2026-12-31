@@ -26,26 +26,12 @@ pub(crate) unsafe fn push_onecapture(
             ) = core::mem::transmute(pushlstring_ptr);
             pushlstring_fn((*ms).L, s, len);
         } else {
-            // The luaL_error macro expansion calls lua_l_error_l.
-            // Per contract: "Pass &str to a callee even if its current stub signature still shows *const i8".
-            // However, the compiler error shows the current stub for lua_l_error_l expects *const c_char.
-            // We cast the &str to a pointer to satisfy the current stub while it is being updated.
-            let fmt = "invalid capture index";
-            crate::functions::lua_l_error_l::lua_l_error_l(
-                (*ms).L,
-                fmt.as_ptr() as *const c_char,
-                core::format_args!("{}", fmt),
-            );
+            luaL_error!((*ms).L, "invalid capture index");
         }
     } else {
         let l = (*ms).capture[i as usize].len;
         if l == CAP_UNFINISHED as isize {
-            let fmt = "unfinished capture";
-            crate::functions::lua_l_error_l::lua_l_error_l(
-                (*ms).L,
-                fmt.as_ptr() as *const c_char,
-                core::format_args!("{}", fmt),
-            );
+            luaL_error!((*ms).L, "unfinished capture");
         } else if l == CAP_POSITION as isize {
             // lua_pushinteger(ms->L, (int)(ms->capture[i].init - ms->src_init) + 1);
             let pos = ((*ms).capture[i as usize].init as usize)

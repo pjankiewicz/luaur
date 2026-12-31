@@ -17,7 +17,7 @@ impl AssemblyBuilderA64 {
 
         // f * 100 + w is only used for disassembly printout; in the future we might replace it with two separate fields for readability
         self.place_bfm(
-            b"sbfx".as_ptr() as *const core::ffi::c_char,
+            c"sbfx".as_ptr(),
             dst,
             src,
             (f as i32) * 100 + w as i32,

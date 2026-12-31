@@ -203,6 +203,25 @@ impl<T: FValueList> FValue<T> {
     }
 }
 
+impl<T: FValueList + 'static> FValue<T> {
+    /// The flags on this type's list, most recently registered first.
+    pub fn registered() -> impl Iterator<Item = &'static FValue<T>> {
+        let head = T::head().load(Ordering::Relaxed) as *const FValue<T>;
+        // SAFETY: `register` only links `'static` flags.
+        core::iter::successors(unsafe { head.as_ref() }, |flag| unsafe {
+            (*flag.next.get()).as_ref()
+        })
+    }
+}
+
+impl<T> FValue<T> {
+    /// The flag's name, as declared.
+    pub fn name(&self) -> &'static core::ffi::CStr {
+        // SAFETY: the `LUAU_*VARIABLE` macros pass a NUL-terminated literal.
+        unsafe { core::ffi::CStr::from_ptr(self.name) }
+    }
+}
+
 impl<T: FValueList + Copy + 'static> FValue<T> {
     /// Walk the per-type `FValue<T>::list` and set every flag whose `name`
     /// matches to `value` (the C++ test harness `setFastValue<T>(name, value)`
