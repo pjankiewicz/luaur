@@ -9,7 +9,8 @@ impl LintGlobalLocal {
         for (name, global) in context.builtin_globals.iter() {
             let g = pass.globals.get_or_insert(*name);
             g.builtin = true;
-            g.deprecated = global.deprecated;
+            // `context.builtin_globals` owns the string and outlives this pass.
+            g.deprecated = global.deprecated.as_ref().map(|s| s.as_ptr());
         }
 
         unsafe {

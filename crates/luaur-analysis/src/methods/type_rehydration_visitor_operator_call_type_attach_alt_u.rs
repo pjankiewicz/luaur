@@ -1,3 +1,4 @@
+use crate::functions::allocate_string_type_attach::allocate_string_luau_allocator_string_view;
 use crate::records::type_function_instance_type::TypeFunctionInstanceType;
 use crate::records::type_rehydration_visitor::TypeRehydrationVisitor;
 use luaur_ast::records::allocator::Allocator;
@@ -13,7 +14,7 @@ impl TypeRehydrationVisitor {
         let name = tfit.user_func_name.unwrap_or_else(|| {
             let func = unsafe { &*tfit.function.as_ptr() };
             AstName {
-                value: func.name.as_ptr() as *const core::ffi::c_char,
+                value: allocate_string_luau_allocator_string_view(allocator, &func.name),
             }
         });
         let reference = AstTypeReference::new(

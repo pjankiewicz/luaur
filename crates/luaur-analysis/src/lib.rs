@@ -1,5 +1,8 @@
 extern crate alloc;
 
+#[cfg(test)]
+mod c_string_termination_tests;
+
 pub mod enums;
 pub mod functions;
 pub mod macros;
